@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>The 25 Keys | Marson's War - Evelina: God's Dilemma</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, #0a0a1a 0%, #050510 100%);
+            font-family: 'Courier New', 'Monaco', 'Fira Code', monospace;
+            min-height: 100vh;
+            padding: 20px;
+            color: #eee;
+        }
+
+        .game-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* WAR ALERT BANNER */
+        .war-alert {
+            background: linear-gradient(90deg, #8b0000, #4a0000, #8b0000);
+            padding: 12px;
+            text-align: center;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            border: 1px solid #ff4444;
+            animation: warPulse 1.5s infinite;
+        }
+
+        @keyframes warPulse {
+            0%, 100% { box-shadow: 0 0 10px #ff4444; text-shadow: 0 0 5px #ff0000; }
+            50% { box-shadow: 0 0 30px #ff0000; text-shadow: 0 0 15px #ff0000; }
+        }
+
+        .war-alert span {
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* MARSON ENEMY PROFILE */
+        .enemy-profile {
+            background: linear-gradient(135deg, #2a0a0a 0%, #1a0505 100%);
+            border-radius: 20px;
+            border: 2px solid #ff4444;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .enemy-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .enemy-icon {
+            font-size: 48px;
+            filter: drop-shadow(0 0 10px #ff4444);
+        }
+
+        .enemy-stats {
+            background: rgba(0,0,0,0.6);
+            padding: 8px 15px;
+            border-radius: 15px;
+        }
+
+        .enemy-stats p {
+            color: #ff8888;
+            font-size: 12px;
+        }
+
+        .enemy-stats .value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff6666;
+        }
+
+        .threat-meter {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .meter-bar {
+            background: #330000;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            background: linear-gradient(90deg, #ff4444, #ff8888);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        /* CIRCULAR ALTAR SECTION */
+        .altar-section {
+            background: radial-gradient(circle at center, #22160a 0%, #0f0a03 55%, #050203 100%);
+            border-radius: 30px;
+            border: 3px solid #d4af37;
+            margin-bottom: 20px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .altar-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .altar-header h2 {
+            color: #d4af37;
+            font-size: 24px;
+            letter-spacing: 3px;
+        }
+
+        .altar-header p {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        /* Circular altar ring with stepped tiers */
+        .altar-ring-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            margin: 10px auto 15px auto;
+            aspect-ratio: 1 / 1;
+        }
+
+        .altar-ring-base {
+            position: absolute;
+            inset: 10%;
+            border-radius: 50%;
+            background: conic-gradient(from -90deg,
+                rgba(5,5,8,1) 0deg,
+                rgba(50,40,20,1) 90deg,
+                rgba(5,5,8,1) 180deg,
+                rgba(50,40,20,1) 270deg,
+                rgba(5,5,8,1) 360deg
+            );
+            box-shadow: 0 0 25px rgba(0,0,0,0.9) inset;
+        }
+
+        .altar-step-inner,
+        .altar-step-middle,
+        .altar-step-outer {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(212,175,55,0.5);
+        }
+
+        .altar-step-inner {
+            inset: 28%;
+            box-shadow: 0 0 15px rgba(212,175,55,0.7);
+        }
+
+        .altar-step-middle {
+            inset: 18%;
+            box-shadow: 0 0 20px rgba(212,175,55,0.4);
+        }
+
+        .altar-step-outer {
+            inset: 8%;
+            box-shadow: 0 0 25px rgba(212,175,55,0.3);
+        }
+
+        .altar-center {
+            position: absolute;
+            inset: 34%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #f6e7b2 0%, #b88a2a 40%, #3a2408 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a0a0a;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(255,215,128,0.8);
+        }
+
+        .altar-center span { max-width: 80%; }
+
+        /* 24 circular seats around the ring */
+        #altarRingSeats {
+            position: absolute;
+            inset: 0;
+        }
+
+        .ring-seat {
+            position: absolute;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.7);
+            border: 1px solid #5a4a2a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: #eee;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+        }
+
+        .ring-seat::after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 16px;
+            background: rgba(212,175,55,0.6);
+            top: 50%;
+            left: 50%;
+            transform-origin: 50% 0%;
+            transform: translate(-50%, -50%) scaleY(1.0);
+            opacity: 0.6;
+        }
+
+        .ring-seat-collected {
+            background: radial-gradient(circle, #f7e18c 0%, #d4af37 40%, #b8942a 100%);
+            color: #1a0a0a;
+            border-color: #ffd966;
+            box-shadow: 0 0 10px rgba(255,215,102,0.9);
+        }
+
+        .ring-seat-alpha {
+            background: radial-gradient(circle, #5aff9c 0%, #2a6a2a 40%, #1a4a1a 100%);
+        }
+
+        .ring-seat-omega {
+            background: radial-gradient(circle, #ff94ff 0%, #6a2a8a 40%, #4a1a6a 100%);
+        }
+
+        .ring-seat-dark {
+            background: radial-gradient(circle, #ff6666 0%, #8b0000 40%, #4a0000 100%);
+            border-color: #ff4444;
+            box-shadow: 0 0 10px rgba(255,60,60,0.8);
+        }
+
+        .ring-seat:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 0 12px rgba(212,175,55,0.9);
+        }
+
+        .ring-seat-label {
+            font-weight: bold;
+            font-size: 9px;
+        }
+
+        .ring-seat-hour {
+            font-size: 8px;
+            opacity: 0.8;
+        }
+
+        .ring-seat-icon {
+            font-size: 9px;
+        }
+
+        .seat-tooltip {
+            display: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 64px;
+            background: rgba(0,0,0,0.9);
+            color: #ffd966;
+            padding: 4px 6px;
+            border-radius: 6px;
+            font-size: 9px;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .ring-seat:hover .seat-tooltip {
+            display: block;
+        }
+
+        /* Circular Devil's Clock overlayed as ring text */
+        .clock-ring {
+            position: absolute;
+            inset: 16%;
+            border-radius: 50%;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffcccc;
+            font-size: 11px;
+            text-shadow: 0 0 6px #ff0000;
+        }
+
+        .clock-ring span {
+            opacity: 0.9;
+        }
+
+        /* POWER INFOS BELOW RING */
+        .power-ring {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #d4af37;
+        }
+
+        .power-stat {
+            text-align: center;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        /* GAME PANEL */
+        .game-panel {
+            background: rgba(0, 0, 0, 0.88);
+            border-radius: 20px;
+            border: 1px solid #d4af37;
+            padding: 20px;
+        }
+
+        .story-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 16px;
+            padding: 20px;
+            border-left: 4px solid #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .story-title {
+            color: #d4af37;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .story-text {
+            color: #ddd;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .choices-area {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .choice-btn {
+            background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+            border: 1px solid #d4af37;
+            color: #fff;
+            padding: 12px 18px;
+            font-family: monospace;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 12px;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .choice-btn:hover {
+            background: linear-gradient(135deg, #3a3a6a 0%, #2a2a5a 100%);
+            transform: translateX(5px);
+        }
+
+        .choice-btn.danger {
+            border-color: #ff6666;
+            background: linear-gradient(135deg, #6a2a2a 0%, #4a1a1a 100%);
+        }
+
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stat-badge {
+            background: rgba(0,0,0,0.5);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .inventory-panel {
+            background: rgba(0,0,0,0.5);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .log-panel {
+            background: rgba(0,0,0,0.6);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            margin-bottom: 4px;
+            color: #aaa;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #8b1a1a 0%, #5a0a0a 100%);
+            color: #ffaa88;
+            border: 1px solid #b57c1c;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 40px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 700px) {
+            .altar-ring-wrapper { max-width: 360px; }
+        }
+        @media (max-width: 500px) {
+            .altar-ring-wrapper { max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <!-- WAR ALERT -->
+    <div class="war-alert" id="warAlert">
+        <span>⚔️ MARSON'S WAR - THE KINGDOM OF DARKNESS RISES ⚔️</span>
+    </div>
+
+    <!-- MARSON ENEMY PROFILE -->
+    <div class="enemy-profile">
+        <div class="enemy-info">
+            <div class="enemy-icon">👹</div>
+            <div class="enemy-stats">
+                <p>MARSON - The Devil-Is-I</p>
+                <p class="value" id="marsonPower">100%</p>
+            </div>
+        </div>
+        <div class="threat-meter">
+            <p style="font-size:10px; color:#ff8888;">THREAT LEVEL</p>
+            <div class="meter-bar"><div class="meter-fill" id="threatFill" style="width: 100%;"></div></div>
+        </div>
+        <div class="enemy-stats">
+            <p>DARKNESS SEATS</p>
+            <p class="value" id="darknessSeatsDisplay">0</p>
+        </div>
+    </div>
+
+    <!-- CIRCULAR ALTAR OF 24 SEATS -->
+    <div class="altar-section">
+        <div class="altar-header">
+            <h2>🏛️ THE CIRCULAR ALTAR OF 24 SEATS 🏛️</h2>
+            <p>24 stepped hours | 24 Keys | Every “footstep” around the ring burns an hour on the Devil's Clock.</p>
+        </div>
+
+        <div class="altar-ring-wrapper">
+            <div class="altar-ring-base"></div>
+            <div class="altar-step-outer"></div>
+            <div class="altar-step-middle"></div>
+            <div class="altar-step-inner"></div>
+
+            <div class="altar-center">
+                <span id="centerClockText">DEVIL'S CLOCK · 48 HOURS LEFT</span>
+            </div>
+
+            <div class="clock-ring">
+                <span id="clockRingDisplay">Every 1 step around the ring = 1 lost hour of control.</span>
+            </div>
+
+            <div id="altarRingSeats"></div>
+        </div>
+
+        <div class="power-ring">
+            <div class="power-stat"><span style="color:#d4af37;">🔑 YOUR SEATS</span><br><span id="lightSeats" style="font-size:22px;">0</span></div>
+            <div class="power-stat"><span style="color:#ff6666;">👹 DARKNESS SEATS</span><br><span id="darkSeats" style="font-size:22px;">0</span></div>
+            <div class="power-stat"><span style="color:#d4af37;">⚖️ MAJORITY (18)</span><br><span id="majorityStatus">⚪</span></div>
+            <div class="power-stat"><span style="color:#d4af37;">🌟 ALPHA·OMEGA</span><br><span id="alphaOmegaStatus">⚪</span></div>
+        </div>
+    </div>
+
+    <!-- GAME PANEL -->
+    <div class="game-panel">
+        <div class="story-card">
+            <div class="story-title" id="questTitle">⚔️ MARSON'S WAR BEGINS ⚔️</div>
+            <div class="story-text" id="storyText">
+                The Kingdom of Darkness marches. Marson, the Devil-Is-I, seeks to claim 18 Seats and restore eternal darkness. Every step you take around the circular altar bleeds time from the Devil’s Clock.
+            </div>
+        </div>
+        <div class="choices-area" id="choicesArea"></div>
+        <div class="stats-row">
+            <div class="stat-badge"><span>🔑 KEYS:</span> <span id="keyCount">0</span>/24</div>
+            <div class="stat-badge"><span>❤️ HEALTH:</span> <span id="healthVal">100</span></div>
+            <div class="stat-badge"><span>⏰ HOURS LEFT:</span> <span id="hoursVal">48</span></div>
+            <div class="stat-badge"><span>👥 ALLIES:</span> <span id="alliesVal">3</span></div>
+            <div class="stat-badge"><span>⚔️ WAR PROGRESS:</span> <span id="warProgress">0%</span></div>
+        </div>
+        <div class="inventory-panel" id="inventoryPanel">📦 INVENTORY: Gold Scripture Fragment</div>
+        <div class="log-panel" id="logPanel"></div>
+        <button class="reset-btn" id="resetBtn">🔄 RESET QUEST - STAND AGAINST MARSON</button>
+    </div>
+</div>
+
+<script>
+    // 24 Seats data (same as before)
+    const SEATS = [
+        { id: 1, name: "Alpha",        holder: "Evelina",  type: "alpha",    status: "locked",   lore: "First Light – proves Marson exists and begins the war." },
+        { id: 2, name: "Seeker",       holder: "Unknown",  type: "standard", status: "locked",   lore: "Locates hidden wealth and enemy cells." },
+        { id: 3, name: "Guardian",     holder: "Unknown",  type: "standard", status: "locked",   lore: "Shields other Keys from ambush." },
+        { id: 4, name: "Judge",        holder: "Unknown",  type: "standard", status: "locked",   lore: "Declares digital weapons crimes against humanity." },
+        { id: 5, name: "Martyr",       holder: "Unknown",  type: "standard", status: "locked",   lore: "Dies first to buy time for the others." },
+        { id: 6, name: "Prophet",      holder: "Unknown",  type: "standard", status: "locked",   lore: "Foresees Marson's moves hours ahead." },
+        { id: 7, name: "Healer",       holder: "Unknown",  type: "standard", status: "locked",   lore: "Turns sacrifice into strength." },
+        { id: 8, name: "Warrior",      holder: "Unknown",  type: "standard", status: "locked",   lore: "Leads physical assaults like David vs Junior." },
+        { id: 9, name: "Scholar",      holder: "Unknown",  type: "standard", status: "locked",   lore: "Reads gold scriptures in the Devil's darkness." },
+        { id: 10, name: "Builder",     holder: "Unknown",  type: "standard", status: "locked",   lore: "Constructs bunkers, traps, and safe routes." },
+        { id: 11, name: "Weaver",      holder: "Unknown",  type: "standard", status: "locked",   lore: "Weaves alliances and global laws." },
+        { id: 12, name: "Watcher",     holder: "Unknown",  type: "standard", status: "locked",   lore: "Spots Devil's Eyes assassins before they strike." },
+        { id: 13, name: "Listener",    holder: "Unknown",  type: "standard", status: "locked",   lore: "Hears whispers of betrayal like Keaton's." },
+        { id: 14, name: "Speaker",     holder: "Unknown",  type: "standard", status: "locked",   lore: "Rallies crowds at the courthouse." },
+        { id: 15, name: "Dreamer",     holder: "Unknown",  type: "standard", status: "locked",   lore: "Sees futures where Marson wins – to avoid them." },
+        { id: 16, name: "Awakener",    holder: "Unknown",  type: "standard", status: "locked",   lore: "Wakes humanity from denial about digital weapons." },
+        { id: 17, name: "Binder",      holder: "Unknown",  type: "standard", status: "locked",   lore: "Binds treaties and Ultima Talionis letters." },
+        { id: 18, name: "Catalyst",    holder: "Stacey",   type: "catalyst", status: "locked",   lore: "Voids opposition – but could be sacrificed for a seat." },
+        { id: 19, name: "Deadly Seal", holder: "Unknown",  type: "deadly",   status: "locked",   lore: "Controls Devil's Ghosts – falls first to Marson." },
+        { id: 20, name: "Vindicator",  holder: "Rodney",   type: "standard", status: "locked",   lore: "Vouches for the Keys when doubt hits." },
+        { id: 21, name: "Fate",        holder: "Triga",    type: "fate",     status: "locked",   lore: "Cracks missile codes and weapon networks." },
+        { id: 22, name: "Balance",     holder: "Unknown",  type: "standard", status: "locked",   lore: "Prevents overreach – even by the Light." },
+        { id: 23, name: "Reserve",     holder: "Carolina", type: "reserve",  status: "locked",   lore: "Writes laws and holds the fallback plan." },
+        { id: 24, name: "Omega",       holder: "Evelina",  type: "omega",    status: "locked",   lore: "Ends the war and closes the chapter on Marson." }
+    ];
+
+    let gameState = {
+        active: true,
+        currentScene: "intro",
+        seats: JSON.parse(JSON.stringify(SEATS)),
+        health: 100,
+        hoursRemaining: 48, // full 48h darkness window
+        allies: ["David", "Carolina", "Bogdan"],
+        inventory: ["Gold Scripture Fragment"],
+        marsonPower: 100,
+        warProgress: 0,
+        phasesCompleted: 0
+    };
+
+    function addLog(msg) {
+        const log = document.getElementById("logPanel");
+        const div = document.createElement("div");
+        div.className = "log-entry";
+        const stamp = new Date().toLocaleTimeString();
+        div.textContent = `[${stamp}] ${msg}`;
+        log.prepend(div);
+    }
+
+    function getLightSeats() { return gameState.seats.filter(s => s.status === "collected").length; }
+    function getDarkSeats() { return gameState.seats.filter(s => s.status === "darkness").length; }
+
+    function claimSeat(id) {
+        const seat = gameState.seats.find(s => s.id === id);
+        if (seat && seat.status === "locked") {
+            seat.status = "collected";
+            if (!gameState.inventory.includes(`${seat.name} Key`)) {
+                gameState.inventory.push(`${seat.name} Key`);
+            }
+            addLog(`You step up onto Seat ${seat.id}: ${seat.name}.`);
+            updateUI();
+        }
+    }
+
+    function darknessClaimsSeat(id) {
+        const seat = gameState.seats.find(s => s.id === id);
+        if (seat && seat.status === "locked") {
+            seat.status = "darkness";
+            addLog(`Marson climbs the ring and corrupts Seat ${seat.id}: ${seat.name}.`);
+            updateUI();
+        }
+    }
+
+    function addAlly(name) {
+        if (!gameState.allies.includes(name)) {
+            gameState.allies.push(name);
+            addLog(`${name} joins you on the altar.`);
+            updateUI();
+        }
+    }
+
+    function reduceMarsonPower(amount) {
+        gameState.marsonPower = Math.max(0, gameState.marsonPower - amount);
+        gameState.warProgress = Math.min(100, gameState.warProgress + amount);
+        addLog(`The Devil's Clock skips a beat. Marson loses ${amount}% power.`);
+        updateUI();
+    }
+
+    function spendHours(amount) {
+        gameState.hoursRemaining = Math.max(0, gameState.hoursRemaining - amount);
+        addLog(`You circle the altar by ${amount} steps/hours. ${gameState.hoursRemaining} remain.`);
+        updateUI();
+    }
+
+    function updateRingLayout() {
+        const wrapper = document.querySelector('.altar-ring-wrapper');
+        const container = document.getElementById('altarRingSeats');
+        if (!wrapper || !container) return;
+
+        const rect = wrapper.getBoundingClientRect();
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const radius = rect.width * 0.38; // where seats sit
+
+        container.innerHTML = "";
+
+        const total = gameState.seats.length;
+        for (let i = 0; i < total; i++) {
+            const seat = gameState.seats[i];
+            const angle = (2 * Math.PI * i) / total - Math.PI / 2; // start at top
+            const x = centerX + radius * Math.cos(angle);
+            const y = centerY + radius * Math.sin(angle);
+
+            const div = document.createElement("div");
+            div.className = "ring-seat";
+            if (seat.status === "collected") {
+                div.classList.add("ring-seat-collected");
+                if (seat.type === "alpha") div.classList.add("ring-seat-alpha");
+                if (seat.type === "omega") div.classList.add("ring-seat-omega");
+            }
+            if (seat.status === "darkness") div.classList.add("ring-seat-dark");
+
+            const icon = seat.status === "collected" ? "🔑" : (seat.status === "darkness" ? "👹" : "🔒");
+
+            div.style.left = x + "px";
+            div.style.top = y + "px";
+            div.style.transform = "translate(-50%, -50%)";
+
+            div.innerHTML = `
+                <div class="ring-seat-hour">Hr ${seat.id}</div>
+                <div class="ring-seat-label">${seat.name}</div>
+                <div class="ring-seat-icon">${icon}</div>
+                <div class="seat-tooltip">${seat.lore}</div>
+            `;
+
+            container.appendChild(div);
+        }
+    }
+
+    function updateUI() {
+        updateRingLayout();
+
+        const light = getLightSeats();
+        const dark = getDarkSeats();
+        document.getElementById("lightSeats").textContent = light;
+        document.getElementById("darkSeats").textContent = dark;
+        document.getElementById("darknessSeatsDisplay").textContent = dark;
+
+        const alphaLight = gameState.seats.find(s => s.id === 1)?.status === "collected";
+        const omegaLight = gameState.seats.find(s => s.id === 24)?.status === "collected";
+        document.getElementById("alphaOmegaStatus").textContent = (alphaLight && omegaLight) ? "✨ ACTIVE" : "⚪";
+
+        if (light >= 18) document.getElementById("majorityStatus").textContent = "✅ LIGHT";
+        else if (dark >= 18) document.getElementById("majorityStatus").textContent = "⚠️ DARKNESS";
+        else document.getElementById("majorityStatus").textContent = "⚖️ " + light + "/18";
+
+        document.getElementById("keyCount").textContent = light;
+        document.getElementById("healthVal").textContent = gameState.health + (gameState.health <= 30 ? " ⚠️" : "");
+        document.getElementById("hoursVal").textContent = gameState.hoursRemaining;
+        document.getElementById("alliesVal").textContent = gameState.allies.length;
+        document.getElementById("warProgress").textContent = gameState.warProgress + "%";
+        document.getElementById("marsonPower").textContent = gameState.marsonPower + "%";
+        document.getElementById("threatFill").style.width = gameState.marsonPower + "%";
+        document.getElementById("centerClockText").textContent =
+            `DEVIL'S CLOCK · ${gameState.hoursRemaining} HOURS LEFT`;
+
+        const invBase = gameState.inventory.join(", ");
+        let inv = invBase;
+        if (light > 0) {
+            let list = gameState.seats.filter(s => s.status === "collected").map(s => s.name).slice(0,5).join(", ");
+            if (light > 5) list += ` +${light-5} more`;
+            inv = "🔑 " + list + " | " + invBase;
+        }
+        document.getElementById("inventoryPanel").textContent = "📦 INVENTORY: " + inv;
+
+        if (gameState.active && gameState.health <= 0) {
+            endGame("defeat", "You collapse on the altar steps. Marson strides the full ring uncontested.");
+        } else if (gameState.active && gameState.hoursRemaining <= 0 && gameState.phasesCompleted < 1) {
+            endGame("defeat", "The Devil's Clock completes its 48‑step revolution. Darkness locks all 24 seats.");
+        } else if (gameState.active && light >= 24) {
+            endGame("victory", "All 24 stepped seats blaze with Light. The ring resets the system – Marson erased.");
+        } else if (gameState.active && dark >= 18) {
+            endGame("defeat", "Marson reaches 18 seats on the ring. The Kingdom of Darkness is declared.");
+        } else if (gameState.active && gameState.marsonPower <= 0) {
+            endGame("victory", "Marson's shadow is torn from the altar. The Devil's Ghosts lose their host.");
+        }
+    }
+
+    function endGame(type, msg) {
+        gameState.active = false;
+        const storyDiv = document.getElementById("storyText");
+        const choicesDiv = document.getElementById("choicesArea");
+        const color = type === "victory" ? "#d4af37" : "#ff6666";
+        const title = type === "victory" ? "🏆 VICTORY! 🏆" : "💀 DEFEAT 💀";
+        document.getElementById("questTitle").innerHTML = title;
+        storyDiv.innerHTML = `<div style="color:${color}; text-align:center;">
+            <h3>${title}</h3>
+            <p style="margin:20px 0;">${msg}</p>
+            <p>Light Seats: ${getLightSeats()}/24 | Dark Seats: ${getDarkSeats()}</p>
+        </div>`;
+        choicesDiv.innerHTML = '<button class="choice-btn" onclick="resetGame()">🔄 Walk the ring again</button>';
+        addLog(title.replace(/🏆|💀/g,"").trim());
+    }
+
+    // Scenes (kept same core flow; only intro text explicitly mentions circular altar/steps)
+    const scenes = {
+        intro: {
+            title: "⚔️ MARSON'S WAR BEGINS ⚔️",
+            text: `INT. WAR ROOM – NIGHT – A holographic <em>circular</em> altar flickers above the table, 24 stepped seats glowing faintly. <strong style="color:#ff6666;">MARSON</strong> is already climbing the ring, claiming Deadly Seal and Vindicator.
+            <br><br>Each seat is an hour. Each step you take around the ring moves the Devil's Clock. Reach 18 Light steps before he reaches 18 Dark.`,
+            onEnter: () => {
+                darknessClaimsSeat(19);
+                darknessClaimsSeat(20);
+            },
+            choices: [
+                { text: "🔑 STEP ONTO THE FIRST STAIRS TOWARD THE ALTAR", next: "altarApproach" },
+                { text: "👹 PEER ACROSS TO MARSON'S SIDE OF THE RING", next: "scoutMarson" }
+            ]
+        },
+        scoutMarson: {
+            title: "👹 MARSON'S STRONGHOLD",
+            text: `EXT. ISLAND RIDGE – DUSK – You watch Marson march his followers around a mirror‑altar, every footstep turning their clock closer to midnight.`,
+            choices: [
+                { text: "🏛️ TURN BACK AND ASCEND YOUR ALTAR", next: "altarApproach" },
+                { text: "🏰 FALL BACK DOWN THE STEPS TO DAVID'S MANSION", next: "mansion" }
+            ]
+        },
+        altarApproach: {
+            title: "🏛️ CLIMBING THE ALTAR RING",
+            text: `EXT. ALTAR FIELD – NIGHT – 24 stone seats rise in tiers, a full circle of hours. With every step around the ring you feel the Devil's Clock twitch.`,
+            choices: [
+                { text: "⚔️ ADVANCE AROUND TO THE MONUMENT'S PEAK", next: "altarMonument" },
+                { text: "🏰 DESCEND AND REGROUP AT DAVID'S MANSION", next: "mansion" }
+            ]
+        },
+        mansion: {
+            title: "🏰 DAVID'S MANSION",
+            text: `INT. MANSION – BRIEFING ROOM – David traces the ring on a projection. "If Marson walks 18 of these steps before we do, we lose the covenant."`,
+            choices: [
+                { text: "🗡️ ORDER AN ASCENT ON THE ALTAR MONUMENT", next: "altarMonument" },
+                { text: "🛡️ INSPECT STEP‑TRAPS & DEFENSES", next: "inspectDefenses" }
+            ]
+        },
+        inspectDefenses: {
+            title: "🛡️ MANSION DEFENSES",
+            text: `INT. ARMS ROOM – Rows of weapons designed to keep enemies from ever reaching your ring.`,
+            choices: [{ text: "🔙 RETURN TO DAVID", next: "mansion" }]
+        },
+        altarMonument: {
+            title: "🏛️ THE ALTAR MONUMENT STANDOFF",
+            text: `EXT. MONUMENT – TOP TIER – Evelina stands at the highest step, 24 seats circling her, 48 trap marks etched like footsteps of the dead.`,
+            choices: [
+                { text: "🔑 SNEAK AROUND THE OUTER STEPS AND PULL HER OUT", next: "saveEvelina" },
+                { text: "💥 RAIN SOLAR FIRE DOWN THE STEPS", next: "solarAttack" },
+                { text: "🧠 TRACE THE 48 SAFE FOOTSTEPS", next: "studyPath" }
+            ]
+        },
+        saveEvelina: {
+            title: "✨ RESCUING THE ALPHA",
+            text: `You time your footfalls with the chant, stepping only when they shout. A final lunge and Evelina is in your arms. "Alpha is yours," she says.`,
+            onEnter: () => { claimSeat(1); addAlly("Evelina"); reduceMarsonPower(10); spendHours(1); },
+            choices: [{ text: "🏰 DESCEND BACK TO THE WAR ROOM", next: "mansionAfterAlpha" }]
+        },
+        solarAttack: {
+            title: "💥 SOLAR WEAPON UNLEASHED",
+            text: `Light scours every step at once. Enemies tumble from the ring. You and Evelina stagger away, burned but alive.`,
+            onEnter: () => { claimSeat(1); addAlly("Evelina"); gameState.health = Math.max(0, gameState.health-15); reduceMarsonPower(15); spendHours(2); },
+            choices: [{ text: "🏰 FALL BACK DOWN THE ALTAR", next: "mansionAfterAlpha" }]
+        },
+        studyPath: {
+            title: "🧠 THE SAFE PATH",
+            text: `You recall every fallen Key's last step and avoid it. The ring accepts you. Evelina presses the Alpha into your hand.`,
+            onEnter: () => { claimSeat(1); addAlly("Evelina"); gameState.health = Math.min(100, gameState.health+10); reduceMarsonPower(10); spendHours(1); },
+            choices: [{ text: "🏰 RETURN TO DAVID", next: "mansionAfterAlpha" }]
+        },
+        mansionAfterAlpha: {
+            title: "🏰 ONE STEP OF TWENTY‑FOUR",
+            text: `Alpha glows on the ring display. "Recipients next," David says. "They decide who even gets to climb these steps."`,
+            choices: [
+                { text: "💰 STRIKE THE GOLD SCRIPTURE VAULT", next: "goldHeist" },
+                { text: "📖 REVIEW THE SEAT ORDER", next: "keyHierarchy" }
+            ]
+        },
+        keyHierarchy: {
+            title: "📚 THE 25 KEYS HIERARCHY",
+            text: `You study how each step on the ring maps to a Key and an hour of control.`,
+            choices: [{ text: "💰 MOVE ON THE SCRIPTURES", next: "goldHeist" }]
+        },
+        goldHeist: {
+            title: "💰 THE GOLD SCRIPTURE HEIST",
+            text: `The gold that defines the ring's configuration sits behind guns and steel.`,
+            choices: [
+                { text: "🚁 LIFT IT WITHOUT TOUCHING A SINGLE STEP", next: "heistDrone" },
+                { text: "🗡️ FIGHT YOUR WAY IN, STEP BY STEP", next: "heistDirect" }
+            ]
+        },
+        heistDrone: {
+            title: "🚁 DRONE EXTRACTION",
+            text: `You steal the configuration of the ring itself. Seats 2‑17 light up as your footsteps on destiny.`,
+            onEnter: () => { for(let i=2;i<=17;i++) claimSeat(i); reduceMarsonPower(25); spendHours(4); },
+            choices: [{ text: "📖 SEE WHAT THE RING NOW ALLOWS", next: "afterHeist" }]
+        },
+        heistDirect: {
+            title: "🗡️ DIRECT ASSAULT",
+            text: `You clear the vault with blood and smoke. The Scriptures answer only to your side now.`,
+            onEnter: () => { for(let i=2;i<=17;i++) claimSeat(i); gameState.health=Math.max(0,gameState.health-10); reduceMarsonPower(20); spendHours(3); },
+            choices: [{ text: "📖 INTERPRET THE NEW STEPS", next: "afterHeist" }]
+        },
+        afterHeist: {
+            title: "📖 DECODING THE SCRIPTURES",
+            text: `You see how the remaining steps – Fate, Reserve, Omega – lock or free the system.`,
+            choices: [
+                { text: "🌑 PREPARE FOR 48 HOURS AROUND THE RING", next: "darknessQuest" },
+                { text: "🔍 FIND FATE BEFORE MARSON DOES", next: "trigaQuest" }
+            ]
+        },
+        darknessQuest: {
+            title: "🌑 THE 48 HOURS OF DARKNESS",
+            text: `Two full revolutions around the altar – that's how long Devil's Ghosts get to run free if you fail.`,
+            choices: [
+                { text: "🛡️ HOLD THE MANSION – KEEP THEM OFF THE RING", next: "defendMansion" },
+                { text: "🔍 SPEND HOURS HUNTING TRIGA INSTEAD", next: "trigaQuest" }
+            ]
+        },
+        defendMansion: {
+            title: "🛡️ MANSION UNDER SIEGE",
+            text: `Every body that falls is one less enemy reaching the steps.`,
+            onEnter: () => { gameState.phasesCompleted++; gameState.health=Math.max(0,gameState.health-20); reduceMarsonPower(15); spendHours(24); },
+            choices: [{ text: "🔑 WHEN THE SUN RISES, SEEK FATE", next: "trigaQuest" }]
+        },
+        trigaQuest: {
+            title: "🔐 THE FATE – SEAT 21",
+            text: `Fate decides which side the next rotation of the ring favours.`,
+            choices: [
+                { text: "🗡️ CUT DOWN THE ASSASSINS ON THE STAIRS", next: "saveTriga" },
+                { text: "🏦 PULL HER THROUGH THE BUNKER HATCH", next: "bunkerEscape" }
+            ]
+        },
+        saveTriga: {
+            title: "⚔️ RESCUING THE FATE",
+            text: `Triga rewrites launch codes while you hold the stairwell.`,
+            onEnter: () => { claimSeat(21); addAlly("Triga"); reduceMarsonPower(15); spendHours(2); },
+            choices: [{ text: "⚡ TURN TOWARD THE FINAL STEP", next: "omegaQuest" }]
+        },
+        bunkerEscape: {
+            title: "🏦 BUNKER ESCAPE",
+            text: `You steal Fate away before Marson can step on her hour.`,
+            onEnter: () => { claimSeat(21); addAlly("Triga"); reduceMarsonPower(10); spendHours(1); },
+            choices: [{ text: "⚡ AIM FOR OMEGA", next: "omegaQuest" }]
+        },
+        omegaQuest: {
+            title: "⚡ THE OMEGA – SEAT 24",
+            text: `Only one step remains unclaimed at the top of the ring.`,
+            choices: [
+                { text: "🔑 CHANNEL EVERY LIGHT STEP INTO EVELINA", next: "omegaVictory" },
+                { text: "🗡️ IGNORE THE STEP AND CHARGE MARSON", next: "marsonBattle" }
+            ]
+        },
+        omegaVictory: {
+            title: "✨ THE OMEGA UNLOCKED!",
+            text: `When Omega lights, the ring itself decides the outcome.`,
+            onEnter: () => { claimSeat(24); reduceMarsonPower(20); spendHours(1); },
+            choices: [{ text: "⚔️ WALK INTO THE THRONE ROOM", next: "marsonBattle" }]
+        },
+        marsonBattle: {
+            title: "⚔️ THE FINAL SHOWDOWN: MARSON ⚔️",
+            text: `You meet Marson at the very top step. Below, 24 seats wait to see who falls.`,
+            choices: [
+                { text: "🗡️ STRIKE WITH THE SACRED SWORD", next: "victoryEnding" },
+                { text: "⚡ LET THE TRINITY STEP FORWARD AS ONE", next: "victoryEnding" },
+                { text: "📜 ISSUE ULTIMA TALIONIS ON THE RING", next: "victoryEnding" }
+            ]
+        },
+        victoryEnding: {
+            title: "🏆 VICTORY – RING OF LIGHT 🏆",
+            text: `Marson tumbles from the highest step. The ring resets to its original configuration – 24 Lights, 0 Darkness.`,
+            onEnter: () => { reduceMarsonPower(100); },
+            choices: []
+        }
+    };
+
+    function loadScene(id) {
+        if (!gameState.active && id !== "reset") return;
+        const scene = scenes[id] || scenes.intro;
+        if (scene.onEnter) scene.onEnter();
+        document.getElementById("questTitle").innerHTML = scene.title;
+        document.getElementById("storyText").innerHTML = scene.text;
+
+        const area = document.getElementById("choicesArea");
+        area.innerHTML = "";
+        if (scene.choices && scene.choices.length) {
+            scene.choices.forEach(c => {
+                const btn = document.createElement("button");
+                btn.className = "choice-btn";
+                if (c.text.includes("💥") || c.text.includes("🗡️")) btn.classList.add("danger");
+                btn.textContent = c.text;
+                btn.onclick = () => loadScene(c.next);
+                area.appendChild(btn);
+            });
+        }
+        gameState.currentScene = id;
+        updateUI();
+    }
+
+    function resetGame() {
+        gameState = {
+            active: true,
+            currentScene: "intro",
+            seats: JSON.parse(JSON.stringify(SEATS)),
+            health: 100,
+            hoursRemaining: 48,
+            allies: ["David", "Carolina", "Bogdan"],
+            inventory: ["Gold Scripture Fragment"],
+            marsonPower: 100,
+            warProgress: 0,
+            phasesCompleted: 0
+        };
+        document.getElementById("logPanel").innerHTML = "";
+        addLog("You place your foot on the first step. The Devil's Clock begins again.");
+        loadScene("intro");
+    }
+
+    window.addEventListener("resize", updateRingLayout);
+    document.getElementById("resetBtn").onclick = resetGame;
+    resetGame();
+</script>
+</body>
+</html>
